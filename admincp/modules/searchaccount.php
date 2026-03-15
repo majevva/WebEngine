@@ -35,13 +35,13 @@
 				echo '<table class="table table-striped table-condensed table-hover">';
 					echo '<thead>';
 						echo '<tr>';
-							echo '<th colspan="2">Search Results for <span style="color:red;"><i>'.$_POST['search_request'].'</i></span></th>';
+							echo '<th colspan="2">Search Results for <span style="color:red;"><i>'.htmlspecialchars($_POST['search_request'], ENT_QUOTES, 'UTF-8').'</i></span></th>';
 						echo '</tr>';
 					echo '</thead>';
 					echo '<tbody>';
 				foreach($searchResults as $account) {
 					echo '<tr>';
-						echo '<td>'.$account[_CLMN_USERNM_].'</td>';
+						echo '<td>'.htmlspecialchars($account[_CLMN_USERNM_], ENT_QUOTES, 'UTF-8').'</td>';
 						echo '<td style="text-align:right;">';
 							echo '<a href="'.admincp_base("accountinfo&id=".$account[_CLMN_MEMBID_]).'" class="btn btn-xs btn-default">Account Information</a>';
 						echo '</td>';

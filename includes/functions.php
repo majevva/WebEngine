@@ -11,6 +11,18 @@
  * http://opensource.org/licenses/MIT
  */
 
+function generate_csrf_token() {
+	if(empty($_SESSION['csrf_token'])) {
+		$_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+	}
+	return $_SESSION['csrf_token'];
+}
+
+function validate_csrf_token($token) {
+	if(empty($_SESSION['csrf_token'])) return false;
+	return hash_equals($_SESSION['csrf_token'], $token);
+}
+
 function check_value($value) {
 	if((@count((array)$value)>0 and !@empty($value) and @isset($value)) || $value=='0') {
 		return true;

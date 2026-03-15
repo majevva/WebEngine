@@ -19,6 +19,7 @@ try {
 	
 	if(isset($_POST['submit'])) {
 		try {
+			if(!isset($_POST['csrf_token']) || !validate_csrf_token($_POST['csrf_token'])) throw new Exception(lang('error_41',true));
 			if(!isset($_POST['contact_email'])) throw new Exception(lang('error_41',true));
 			if(!isset($_POST['contact_message'])) throw new Exception(lang('error_41',true));
 			if(!Validator::Email($_POST['contact_email'])) throw new Exception(lang('error_9',true));
@@ -44,6 +45,7 @@ try {
 	echo '<div class="panel panel-general">';
 		echo '<div class="panel-body">';
 			echo '<form action="" method="post">';
+			echo '<input type="hidden" name="csrf_token" value="'.htmlspecialchars(generate_csrf_token(), ENT_QUOTES, 'UTF-8').'">';
 				echo '<div class="form-group">';
 					echo '<label for="contactInput1">'.lang('contactus_txt_1',true).'</label>';
 					echo '<input type="email" class="form-control" id="contactInput1" name="contact_email">';

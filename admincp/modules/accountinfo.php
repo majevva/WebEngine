@@ -81,7 +81,7 @@ if(isset($_GET['id'])) {
 		$accountInfo = $common->accountInformation($_GET['id']);
 		if(!$accountInfo) throw new Exception("Could not retrieve account information (invalid account).");
 		
-		echo '<h1 class="page-header">Account Information: <small>'.$accountInfo[_CLMN_USERNM_].'</small></h1>';
+		echo '<h1 class="page-header">Account Information: <small>'.htmlspecialchars($accountInfo[_CLMN_USERNM_], ENT_QUOTES, 'UTF-8').'</small></h1>';
 		
 		echo '<div class="row">';
 			echo '<div class="col-md-6">';
@@ -96,15 +96,15 @@ if(isset($_GET['id'])) {
 						echo '<table class="table table-no-border table-hover">';
 							echo '<tr>';
 								echo '<th>ID:</th>';
-								echo '<td>'.$accountInfo[_CLMN_MEMBID_].'</td>';
+								echo '<td>'.htmlspecialchars($accountInfo[_CLMN_MEMBID_], ENT_QUOTES, 'UTF-8').'</td>';
 							echo '</tr>';
 							echo '<tr>';
 								echo '<th>Username:</th>';
-								echo '<td>'.$accountInfo[_CLMN_USERNM_].'</td>';
+								echo '<td>'.htmlspecialchars($accountInfo[_CLMN_USERNM_], ENT_QUOTES, 'UTF-8').'</td>';
 							echo '</tr>';
 							echo '<tr>';
 								echo '<th>Email:</th>';
-								echo '<td>'.$accountInfo[_CLMN_EMAIL_].'</td>';
+								echo '<td>'.htmlspecialchars($accountInfo[_CLMN_EMAIL_], ENT_QUOTES, 'UTF-8').'</td>';
 							echo '</tr>';
 							
 							if(strtolower(config('server_files',true)) == 'mue') {

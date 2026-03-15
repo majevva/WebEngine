@@ -263,7 +263,7 @@ class common {
 	public function generateAccountRecoveryCode($userid,$username) {
 		if(!check_value($userid)) return;
 		if(!check_value($username)) return;
-		return md5($userid . $username . date("m-d-Y"));
+		return bin2hex(random_bytes(16));
 	}
 	
 	public function isIpBlocked($ip) {

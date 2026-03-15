@@ -28,6 +28,7 @@ try {
 	
 	if(isset($_POST['webenginePassword_submit'])) {
 		try {
+			if(!isset($_POST['csrf_token']) || !validate_csrf_token($_POST['csrf_token'])) throw new Exception(lang('error_41',true));
 			$Account = new Account();
 			
 			if(mconfig('change_password_email_verification')) {
@@ -44,6 +45,7 @@ try {
 	
 	echo '<div class="col-xs-8 col-xs-offset-2" style="margin-top:30px;">';
 		echo '<form class="form-horizontal" action="" method="post">';
+			echo '<input type="hidden" name="csrf_token" value="'.htmlspecialchars(generate_csrf_token(), ENT_QUOTES, 'UTF-8').'">';
 			echo '<div class="form-group">';
 				echo '<label for="webenginePassword" class="col-sm-4 control-label">'.lang('changepassword_txt_1',true).'</label>';
 				echo '<div class="col-sm-8">';

@@ -15,6 +15,9 @@ session_name('WebEngine126'); # session name (change to your server name and unc
 //session_set_cookie_params(0, '/', 'muonline.com'); # same session with and without www protocol (edit with your domain and uncomment)
 if(access != 'cron') {
 	@ob_start();
+	ini_set('session.cookie_httponly', 1);
+	ini_set('session.cookie_samesite', 'Lax');
+	ini_set('session.use_strict_mode', 1);
 	session_start();
 }
 
